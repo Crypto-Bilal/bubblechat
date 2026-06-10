@@ -261,7 +261,7 @@ export default function App() {
         <div
           ref={feedRef}
           onScroll={onFeedScroll}
-          className="feed-scroll flex h-full flex-col gap-1.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-black/45 p-3"
+          className="feed-scroll flex h-full flex-col gap-0.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-black/45 p-2.5"
         >
           {visible.length === 0 && (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">

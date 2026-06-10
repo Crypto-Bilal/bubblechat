@@ -25,6 +25,7 @@ A unified chat aggregator built for the [Market Bubble](https://www.marketbubble
 - **On-brand design** — built from Market Bubble's actual identity: the black broadcast frame, the embossed silver-paper business card (their X banner and avatar), EB Garamond serif + DM Sans (their site fonts), greys straight from marketbubble.com's design tokens (#0a0a0a/#121212/#858585), red handwritten script accents (“live every Thursday”), and market-watch green/red for data.
 - **Trading-floor stats** — per-source msgs/min, total volume, connection status with live indicators, and honest "quiet — flows when they're live" hints when a connected channel is offline.
 - **📊 The Bubble Index** — a live sentiment meter engraved into the business card. It scores every incoming message against crypto-twitter vocabulary (bullish: "cooking", "send it", "wagmi", 📈… bearish: "rug", "ngmi", "rekt", 📉…) over a rolling 2-minute window and glides a needle from **POP** to **FULL BUBBLE**. Watch chat mood move in real time, like a tape for vibes.
+- **A feed that feels alive** — gradient identity avatars with docked platform chips (Discord-style), platform-tinted message edges, highlighted $cashtags / @mentions / links, big emote-only messages, hover-reveal timestamps, springy entrance animations. All pure CSS + memoized rows, so it stays fast at full chat speed.
 - **Smart autoscroll** — pins to live; scroll up to read history and a "back to live" pill tracks what you missed.
 - **Per-source filters** — toggle any platform in or out of the feed without disconnecting.
 
