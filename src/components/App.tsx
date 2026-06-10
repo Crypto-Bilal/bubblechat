@@ -5,6 +5,7 @@ import type { ChatMessage, Platform } from "@/lib/types";
 import { useTwitchChat } from "@/hooks/useTwitchChat";
 import { useKickChat } from "@/hooks/useKickChat";
 import { useXFeed } from "@/hooks/useXFeed";
+import { useDemoFeed } from "@/hooks/useDemoFeed";
 import { MessageRow } from "./MessageRow";
 import { SourceCard } from "./SourceCard";
 import { Ticker } from "./Ticker";
@@ -27,20 +28,10 @@ const DEFAULT_CHANNELS: Channels = {
   x: "MarketBubble",
 };
 
-const PRESETS: { name: string; desc: string; channels: Channels }[] = [
-  {
-    name: "The crew",
-    desc: "Banks + Ansem + the show, all platforms at once",
-    channels: DEFAULT_CHANNELS,
-  },
-  {
-    name: "Live demo",
-    desc: "guaranteed busy chats for a quick demo",
-    channels: { twitch: "xqc", kick: "xqc", x: "MarketBubble" },
-  },
-];
+type Mode = "demo" | "live";
 
 const STORE_KEY = "bubblechat.channels.v2";
+const MODE_KEY = "bubblechat.mode";
 
 function loadChannels(): Channels {
   if (typeof window === "undefined") return DEFAULT_CHANNELS;
@@ -62,6 +53,7 @@ export default function App() {
     kick: true,
     x: true,
   });
+  const [mode, setMode] = useState<Mode>("demo");
   const [hasToken, setHasToken] = useState(false);
   const [stuck, setStuck] = useState(true);
   const [seenCount, setSeenCount] = useState(0);
@@ -90,6 +82,8 @@ export default function App() {
     // keeping hydration consistent without cascading renders
     queueMicrotask(() => {
       setChannels(loadChannels());
+      const m = localStorage.getItem(MODE_KEY);
+      if (m === "live" || m === "demo") setMode(m);
       setHydrated(true);
       setNow(Date.now());
     });
@@ -102,6 +96,10 @@ export default function App() {
   useEffect(() => {
     if (hydrated) localStorage.setItem(STORE_KEY, JSON.stringify(channels));
   }, [channels, hydrated]);
+
+  useEffect(() => {
+    if (hydrated) localStorage.setItem(MODE_KEY, mode);
+  }, [mode, hydrated]);
 
   // periodic clock update so the msgs/min counters stay fresh
   useEffect(() => {
@@ -117,9 +115,16 @@ export default function App() {
     });
   }, []);
 
-  const twitchStatus = useTwitchChat(hydrated ? channels.twitch : "", push);
-  const kickStatus = useKickChat(hydrated ? channels.kick : "", push);
-  const xStatus = useXFeed(channels.x, hydrated, hasToken, push);
+  const live = hydrated && mode === "live";
+  const realTwitch = useTwitchChat(live ? channels.twitch : "", push);
+  const realKick = useKickChat(live ? channels.kick : "", push);
+  const realX = useXFeed(channels.x, live, hasToken, push);
+  useDemoFeed(hydrated && mode === "demo", push);
+
+  const SIMULATED = { state: "connected" as const, detail: "simulated" };
+  const twitchStatus = mode === "demo" ? SIMULATED : realTwitch;
+  const kickStatus = mode === "demo" ? SIMULATED : realKick;
+  const xStatus = mode === "demo" ? SIMULATED : realX;
 
   const visible = useMemo(
     () => messages.filter((m) => shown[m.platform]),
@@ -144,6 +149,14 @@ export default function App() {
     if (!now) return 0;
     const cutoff = now - 60_000;
     return messages.filter((m) => m.platform === platform && m.ts > cutoff).length;
+  };
+
+  const switchMode = (m: Mode) => {
+    if (m === mode) return;
+    setMode(m);
+    setMessages([]);
+    setSeenCount(0);
+    setStuck(true);
   };
 
   const unseen = stuck ? 0 : Math.max(0, visible.length - seenCount);
@@ -187,6 +200,7 @@ export default function App() {
           <SourceCard
             key={`tw-${channels.twitch}`}
             platform="twitch"
+            disabled={mode === "demo"}
             prefix="twitch.tv/"
             value={channels.twitch}
             placeholder="channel, channel…"
@@ -200,6 +214,7 @@ export default function App() {
           <SourceCard
             key={`k-${channels.kick}`}
             platform="kick"
+            disabled={mode === "demo"}
             prefix="kick.com/"
             value={channels.kick}
             placeholder="channel, channel…"
@@ -217,6 +232,7 @@ export default function App() {
           <SourceCard
             key={`x-${channels.x}`}
             platform="x"
+            disabled={mode === "demo"}
             prefix="search:"
             value={channels.x}
             placeholder="MarketBubble"
@@ -225,22 +241,36 @@ export default function App() {
             shown={shown.x}
             onApply={(v) => setChannels((c) => ({ ...c, x: v }))}
             onToggleShown={() => setShown((s) => ({ ...s, x: !s.x }))}
-            hint={!hasToken ? "set X_BEARER_TOKEN to go live" : undefined}
+            hint={
+              mode === "live" && !hasToken
+                ? "set X_BEARER_TOKEN for real posts"
+                : undefined
+            }
           />
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {PRESETS.map((p) => (
-              <button
-                key={p.name}
-                onClick={() => setChannels(p.channels)}
-                title={p.desc}
-                className="rounded-md border border-[var(--border-cream)] bg-black/30 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-cream/75 transition-colors hover:border-[var(--border-cream-strong)] hover:text-lime"
-              >
-                {p.name}
-              </button>
-            ))}
+          <div className="flex items-center gap-2.5">
+            <div className="flex overflow-hidden rounded-md border border-[var(--border-cream)]">
+              {(["demo", "live"] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => switchMode(m)}
+                  className={`px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider transition-colors ${
+                    mode === m
+                      ? "bg-[var(--lime)] font-bold text-black"
+                      : "bg-black/30 text-cream/65 hover:text-cream"
+                  }`}
+                >
+                  {m === "demo" ? "Demo display" : "Live chats"}
+                </button>
+              ))}
+            </div>
+            <span className="font-mono text-[9.5px] uppercase tracking-wider text-cream-dim/80">
+              {mode === "demo"
+                ? "simulated messages, all platforms"
+                : "real-time connections"}
+            </span>
           </div>
           <span className="font-mono text-[10.5px] tabular-nums text-cream-dim">
             volume <span className="text-lime">{totalRate}</span> msg/min ·{" "}

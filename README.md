@@ -9,7 +9,10 @@ A unified chat aggregator built for the [Market Bubble](https://www.marketbubble
 ## ✨ What it does
 
 - **One live feed** — messages from Twitch chat, Kick chat, and X stream into a single chronological feed in real time, each tagged with its source platform.
-- **Real connections, no API keys** — Twitch and Kick are genuinely live out of the box:
+- **Two modes, one toggle**:
+  - **Demo display** (default) — opens straight into a fully working showcase: simulated chat flowing from all three platforms at realistic cadence, every message honestly labeled `sim`. The app always looks alive, no matter who's streaming.
+  - **Live chats** — flips to real connections (details below). Channel pickers unlock, and the feed clears so demo lines never mix with real ones.
+- **Real connections, no API keys** — in Live mode, Twitch and Kick are genuinely live out of the box:
   - **Twitch** connects straight from your browser to Twitch's anonymous IRC WebSocket (`irc-ws.chat.twitch.tv`) with emote rendering and username colors.
   - **Kick** connects to Kick's public Pusher WebSocket with emote rendering, after a tiny server-side proxy resolves the channel's chatroom id (Kick blocks cross-origin browser calls).
   - **X** runs in a clearly-labeled simulated demo mode by default (the X API can't read tweets without a paid tier). Drop a bearer token in `.env` and the lane flips to live polling of real posts automatically.
@@ -28,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). That's it — Twitch and Kick are live immediately, no configuration needed.
+Open [http://localhost:3000](http://localhost:3000). It boots into the **Demo display** — simulated chat across all three platforms, zero configuration. Hit **Live chats** to connect to the real Twitch/Kick channels.
 
 ### Going live on X (optional)
 

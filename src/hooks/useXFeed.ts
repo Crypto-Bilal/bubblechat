@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage, SourceStatus } from "@/lib/types";
-import { makeDemoPost, nextDemoDelay } from "@/lib/demoX";
+import { makeDemoMessage, nextDemoDelay } from "@/lib/demo";
 
 /**
  * X lane. Two modes:
@@ -34,8 +34,8 @@ export function useXFeed(
       queueMicrotask(() => setStatus({ state: "connected", detail: "demo mode" }));
       const tick = () => {
         if (cancelled) return;
-        onMessageRef.current(makeDemoPost());
-        timer = setTimeout(tick, nextDemoDelay());
+        onMessageRef.current(makeDemoMessage("x"));
+        timer = setTimeout(tick, nextDemoDelay("x"));
       };
       timer = setTimeout(tick, 800);
       return () => {

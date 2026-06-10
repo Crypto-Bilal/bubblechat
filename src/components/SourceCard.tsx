@@ -14,6 +14,7 @@ const STATE_COLOR: Record<SourceStatus["state"], string> = {
 
 export function SourceCard({
   platform,
+  disabled,
   prefix,
   value,
   placeholder,
@@ -25,6 +26,7 @@ export function SourceCard({
   hint,
 }: {
   platform: Platform;
+  disabled?: boolean;
   prefix: string;
   value: string;
   placeholder: string;
@@ -80,7 +82,9 @@ export function SourceCard({
           {prefix}
         </span>
         <input
-          className="field w-full min-w-0 rounded-md px-2 py-1 font-mono text-[12.5px]"
+          className="field w-full min-w-0 rounded-md px-2 py-1 font-mono text-[12.5px] disabled:opacity-50"
+          disabled={disabled}
+          title={disabled ? "Switch to Live chats to pick channels" : undefined}
           value={draft}
           placeholder={placeholder}
           spellCheck={false}
