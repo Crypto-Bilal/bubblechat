@@ -222,7 +222,7 @@ export default function App() {
           </span>
           <div className="text-center sm:text-left">
             <p className="card-sub font-mono text-[8.5px] uppercase">
-              Make Money · Command Attention · Leverage AI
+              Make Money · Command Attention · Embrace AI
             </p>
             <h1 className="card-logo mt-1 text-[34px] leading-none">
               Bubble&nbsp;Chat
