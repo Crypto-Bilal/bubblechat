@@ -22,7 +22,7 @@ A unified chat aggregator built for the [Market Bubble](https://www.marketbubble
   | **Live demo** | `xqc` | `xqc` | `MarketBubble` |
 
   (The show also posts on TikTok and Spotify, but those have no live chat — every chat-capable platform is covered.)
-- **On-brand design** — built to match Market Bubble's actual identity: the dark walnut desk, the cream letterpress business card, EB Garamond serif, DM Sans body, and their pale-lime accent, straight from marketbubble.com's design tokens.
+- **On-brand design** — built from Market Bubble's actual identity: the black broadcast frame, the embossed silver-paper business card (their X banner and avatar), EB Garamond serif + DM Sans (their site fonts), greys straight from marketbubble.com's design tokens (#0a0a0a/#121212/#858585), red handwritten script accents (“live every Thursday”), and market-watch green/red for data.
 - **Trading-floor stats** — per-source msgs/min, total volume, connection status with live indicators, and honest "quiet — flows when they're live" hints when a connected channel is offline.
 - **📊 The Bubble Index** — a live sentiment meter engraved into the business card. It scores every incoming message against crypto-twitter vocabulary (bullish: "cooking", "send it", "wagmi", 📈… bearish: "rug", "ngmi", "rekt", 📉…) over a rolling 2-minute window and glides a needle from **POP** to **FULL BUBBLE**. Watch chat mood move in real time, like a tape for vibes.
 - **Smart autoscroll** — pins to live; scroll up to read history and a "back to live" pill tracks what you missed.

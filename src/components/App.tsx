@@ -168,19 +168,22 @@ export default function App() {
 
       {/* masthead — the business card */}
       <header className="flex justify-center px-4 pb-4 pt-5">
-        <div className="biz-card flex w-full max-w-2xl flex-col items-center gap-3 px-8 py-4 sm:flex-row sm:justify-between sm:gap-8">
+        <div className="biz-card relative flex w-full max-w-2xl flex-col items-center gap-3 px-8 py-4 sm:flex-row sm:justify-between sm:gap-8">
+          <span className="card-script absolute right-4 top-2 hidden text-[17px] leading-none sm:block">
+            live every Thursday
+          </span>
           <div className="text-center sm:text-left">
             <p className="card-sub font-mono text-[8.5px] uppercase">
-              Speculation · Attention · Culture
+              Make Money · Command Attention · Leverage AI
             </p>
             <h1 className="card-logo mt-1 text-[34px] leading-none">
               Bubble&nbsp;Chat
             </h1>
-            <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#5c5546]">
+            <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#6e6e69]">
               Twitch · X · Kick — one real-time feed
             </p>
           </div>
-          <div className="hidden h-20 w-px bg-[#15120d1f] sm:block" />
+          <div className="hidden h-20 w-px bg-[#1414121f] sm:block" />
           <BubbleIndex value={bubbleIdx} />
         </div>
       </header>

@@ -31,12 +31,12 @@ export function BubbleIndex({ value }: { value: number }) {
   return (
     <div className="flex flex-col items-center">
       <svg viewBox="0 0 100 54" className="w-[150px]">
-        <path d={seg(0, 38)} fill="none" stroke="#8f3b2b" strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
-        <path d={seg(42, 58)} fill="none" stroke="#5c5546" strokeWidth="3.2" opacity="0.55" />
-        <path d={seg(62, 100)} fill="none" stroke="#6d7f33" strokeWidth="3.2" strokeLinecap="round" opacity="0.9" />
+        <path d={seg(0, 38)} fill="none" stroke="#b03a30" strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
+        <path d={seg(42, 58)} fill="none" stroke="#6e6e69" strokeWidth="3.2" opacity="0.55" />
+        <path d={seg(62, 100)} fill="none" stroke="#2e7d4f" strokeWidth="3.2" strokeLinecap="round" opacity="0.9" />
         {[0, 25, 50, 75, 100].map((p) => {
           const t = tick(p);
-          return <line key={p} {...t} stroke="#5c5546" strokeWidth="0.9" opacity="0.7" />;
+          return <line key={p} {...t} stroke="#6e6e69" strokeWidth="0.9" opacity="0.7" />;
         })}
         <g
           style={{
@@ -45,11 +45,11 @@ export function BubbleIndex({ value }: { value: number }) {
             transition: "transform 900ms cubic-bezier(0.34, 1.3, 0.5, 1)",
           }}
         >
-          <line x1="50" y1="44" x2="50" y2="13" stroke="#15120d" strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="50" y1="44" x2="50" y2="13" stroke="#141412" strokeWidth="1.6" strokeLinecap="round" />
         </g>
-        <circle cx="50" cy="44" r="2.6" fill="#15120d" />
-        <text x="13" y="52" textAnchor="middle" fontSize="4.6" fill="#8f3b2b" fontFamily="var(--font-jetbrains)" letterSpacing="0.06em">POP</text>
-        <text x="87" y="52" textAnchor="middle" fontSize="4.6" fill="#6d7f33" fontFamily="var(--font-jetbrains)" letterSpacing="0.06em">BUBBLE</text>
+        <circle cx="50" cy="44" r="2.6" fill="#141412" />
+        <text x="13" y="52" textAnchor="middle" fontSize="4.6" fill="#b03a30" fontFamily="var(--font-jetbrains)" letterSpacing="0.06em">POP</text>
+        <text x="87" y="52" textAnchor="middle" fontSize="4.6" fill="#2e7d4f" fontFamily="var(--font-jetbrains)" letterSpacing="0.06em">BUBBLE</text>
       </svg>
       <p className="card-sub -mt-0.5 font-mono text-[7.5px] uppercase">
         The Bubble Index

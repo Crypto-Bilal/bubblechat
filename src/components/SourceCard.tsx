@@ -6,8 +6,8 @@ import { PLATFORM_META } from "@/lib/types";
 import { PlatformIcon } from "./PlatformBadge";
 
 const STATE_COLOR: Record<SourceStatus["state"], string> = {
-  idle: "#6b6453",
-  connecting: "#d8cfba",
+  idle: "#6e6e69",
+  connecting: "#b8b8b3",
   connected: "#e8ff9c",
   error: "#ff5c5c",
 };
