@@ -112,6 +112,11 @@ export const MessageRow = memo(function MessageRow({
         >
           {name}
         </a>
+        {msg.channel && (
+          <span className="mr-2 font-mono text-[10px] text-cream-dim/75">
+            in #{msg.channel}
+          </span>
+        )}
         {msg.simulated && (
           <span className="mr-2 rounded-sm bg-white/10 px-1 font-mono text-[8.5px] uppercase tracking-widest text-white/45">
             sim

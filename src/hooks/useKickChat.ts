@@ -27,7 +27,7 @@ function buildSegments(content: string): Segment[] {
 }
 
 export function useKickChat(
-  channel: string,
+  channels: string,
   onMessage: (msg: ChatMessage) => void
 ) {
   const [status, setStatus] = useState<SourceStatus>({ state: "idle" });
@@ -37,8 +37,15 @@ export function useKickChat(
   });
 
   useEffect(() => {
-    const slug = channel.trim().toLowerCase().replace(/^[@#]/, "");
-    if (!slug) {
+    const slugs = Array.from(
+      new Set(
+        channels
+          .split(",")
+          .map((c) => c.trim().toLowerCase().replace(/^[@#]/, ""))
+          .filter(Boolean)
+      )
+    );
+    if (!slugs.length) {
       queueMicrotask(() => setStatus({ state: "idle" }));
       return;
     }
@@ -53,41 +60,52 @@ export function useKickChat(
       if (cancelled) return;
       setStatus({ state: "connecting" });
 
-      // Resolve the channel slug to a chatroom id through our server proxy
+      // Resolve each slug to a chatroom id through our server proxy
       // (Kick's API blocks cross-origin browser requests).
-      let chatroomId: number;
-      try {
-        const res = await fetch(`/api/kick?slug=${encodeURIComponent(slug)}`);
-        const body = await res.json();
-        if (!res.ok || !body.chatroomId) {
-          setStatus({ state: "error", detail: body.error || "channel not found" });
-          return;
-        }
-        chatroomId = body.chatroomId;
-      } catch {
-        setStatus({ state: "error", detail: "lookup failed" });
+      const roomToSlug = new Map<number, string>();
+      const failed: string[] = [];
+      await Promise.all(
+        slugs.map(async (slug) => {
+          try {
+            const res = await fetch(`/api/kick?slug=${encodeURIComponent(slug)}`);
+            const body = await res.json();
+            if (res.ok && body.chatroomId) roomToSlug.set(body.chatroomId, slug);
+            else failed.push(slug);
+          } catch {
+            failed.push(slug);
+          }
+        })
+      );
+      if (cancelled) return;
+      if (!roomToSlug.size) {
+        setStatus({ state: "error", detail: "channel not found" });
         return;
       }
-      if (cancelled) return;
 
       ws = new WebSocket(KICK_PUSHER);
 
       ws.onopen = () => {
         retryMs = 1000;
-        ws?.send(
-          JSON.stringify({
-            event: "pusher:subscribe",
-            data: { auth: "", channel: `chatrooms.${chatroomId}.v2` },
-          })
-        );
-        setStatus({ state: "connected", detail: slug });
+        for (const roomId of roomToSlug.keys()) {
+          ws?.send(
+            JSON.stringify({
+              event: "pusher:subscribe",
+              data: { auth: "", channel: `chatrooms.${roomId}.v2` },
+            })
+          );
+        }
+        const joined = [...roomToSlug.values()].join(" ");
+        setStatus({
+          state: "connected",
+          detail: failed.length ? `${joined} (${failed.join(", ")} not found)` : joined,
+        });
         pingTimer = setInterval(() => {
           ws?.send(JSON.stringify({ event: "pusher:ping", data: {} }));
         }, 60000);
       };
 
       ws.onmessage = (ev) => {
-        let frame: { event?: string; data?: string };
+        let frame: { event?: string; data?: string; channel?: string };
         try {
           frame = JSON.parse(String(ev.data));
         } catch {
@@ -105,6 +123,10 @@ export function useKickChat(
             segments: buildSegments(content),
             text: content.replace(/\[emote:\d+:([^\]]*)\]/g, "$1"),
             ts: Date.now(),
+            channel:
+              roomToSlug.size > 1
+                ? roomToSlug.get(Number(frame.channel?.match(/\d+/)?.[0]))
+                : undefined,
           });
         } catch {
           // malformed frame — skip
@@ -128,7 +150,7 @@ export function useKickChat(
       if (pingTimer) clearInterval(pingTimer);
       ws?.close();
     };
-  }, [channel]);
+  }, [channels]);
 
   return status;
 }

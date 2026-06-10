@@ -49,7 +49,7 @@ function buildSegments(text: string, emotesTag: string): Segment[] {
 }
 
 export function useTwitchChat(
-  channel: string,
+  channels: string,
   onMessage: (msg: ChatMessage) => void
 ) {
   const [status, setStatus] = useState<SourceStatus>({ state: "idle" });
@@ -59,8 +59,15 @@ export function useTwitchChat(
   });
 
   useEffect(() => {
-    const chan = channel.trim().toLowerCase().replace(/^[@#]/, "");
-    if (!chan) {
+    const chans = Array.from(
+      new Set(
+        channels
+          .split(",")
+          .map((c) => c.trim().toLowerCase().replace(/^[@#]/, ""))
+          .filter(Boolean)
+      )
+    );
+    if (!chans.length) {
       queueMicrotask(() => setStatus({ state: "idle" }));
       return;
     }
@@ -79,8 +86,8 @@ export function useTwitchChat(
         retryMs = 1000;
         ws?.send("CAP REQ :twitch.tv/tags");
         ws?.send(`NICK justinfan${Math.floor(10000 + Math.random() * 80000)}`);
-        ws?.send(`JOIN #${chan}`);
-        setStatus({ state: "connected", detail: `#${chan}` });
+        ws?.send(`JOIN ${chans.map((c) => `#${c}`).join(",")}`);
+        setStatus({ state: "connected", detail: chans.map((c) => `#${c}`).join(" ") });
       };
 
       ws.onmessage = (ev) => {
@@ -91,10 +98,10 @@ export function useTwitchChat(
             ws?.send("PONG :tmi.twitch.tv");
             continue;
           }
-          const m = line.match(/^@([^ ]+) :([^!]+)![^ ]+ PRIVMSG #[^ ]+ :(.*)$/);
+          const m = line.match(/^@([^ ]+) :([^!]+)![^ ]+ PRIVMSG #([^ ]+) :(.*)$/);
           if (!m) continue;
           const tags = parseTags(m[1]);
-          const text = m[3];
+          const text = m[4];
           const user = tags["display-name"] || m[2];
           onMessageRef.current({
             id: tags["id"] || `tw-${Date.now()}-${Math.random()}`,
@@ -104,6 +111,7 @@ export function useTwitchChat(
             segments: buildSegments(text, tags["emotes"] || ""),
             text,
             ts: Date.now(),
+            channel: chans.length > 1 ? m[3] : undefined,
           });
         }
       };
@@ -127,7 +135,7 @@ export function useTwitchChat(
       if (retryTimer) clearTimeout(retryTimer);
       ws?.close();
     };
-  }, [channel]);
+  }, [channels]);
 
   return status;
 }

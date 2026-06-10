@@ -13,15 +13,7 @@ A unified chat aggregator built for the [Market Bubble](https://www.marketbubble
   - **Twitch** connects straight from your browser to Twitch's anonymous IRC WebSocket (`irc-ws.chat.twitch.tv`) with emote rendering and username colors.
   - **Kick** connects to Kick's public Pusher WebSocket with emote rendering, after a tiny server-side proxy resolves the channel's chatroom id (Kick blocks cross-origin browser calls).
   - **X** runs in a clearly-labeled simulated demo mode by default (the X API can't read tweets without a paid tier). Drop a bearer token in `.env` and the lane flips to live polling of real posts automatically.
-- **Channel picker + crew presets** — point each lane at any channel, or use one-click presets:
-  | Preset | Twitch | Kick | X |
-  |---|---|---|---|
-  | **Market Bubble** (default) | `fazebanks` | `fazebanks` | `MarketBubble` |
-  | **Banks** | `fazebanks` | `fazebanks` | `Banks` |
-  | **Ansem** | `blknoiz06` | `blknoiz06` | `blknoiz06` |
-  | **Live demo** | `xqc` | `xqc` | `MarketBubble` |
-
-  (The show also posts on TikTok and Spotify, but those have no live chat — every chat-capable platform is covered.)
+- **The whole crew at once** — every lane accepts a comma-separated channel list, multiplexed over a single connection per platform. The default watches everything the hosts stream on simultaneously: Twitch `fazebanks + blknoiz06`, Kick `fazebanks + blknoiz06`, and `MarketBubble` on X. When a lane watches several channels, each message is tagged `in #channel`. A one-click **Live demo** preset points at guaranteed-busy channels for instant action. (The show also posts on TikTok and Spotify, but those have no live chat — every chat-capable platform is covered.)
 - **On-brand design** — built from Market Bubble's actual identity: the black broadcast frame, the embossed silver-paper business card (their X banner and avatar), EB Garamond serif + DM Sans (their site fonts), greys straight from marketbubble.com's design tokens (#0a0a0a/#121212/#858585), red handwritten script accents (“live every Thursday”), and market-watch green/red for data.
 - **Trading-floor stats** — per-source msgs/min, total volume, connection status with live indicators, and honest "quiet — flows when they're live" hints when a connected channel is offline.
 - **📊 The Bubble Index** — a live sentiment meter engraved into the business card. It scores every incoming message against crypto-twitter vocabulary (bullish: "cooking", "send it", "wagmi", 📈… bearish: "rug", "ngmi", "rekt", 📉…) over a rolling 2-minute window and glides a needle from **POP** to **FULL BUBBLE**. Watch chat mood move in real time, like a tape for vibes.

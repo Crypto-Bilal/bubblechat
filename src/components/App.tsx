@@ -19,21 +19,19 @@ interface Channels {
   x: string;
 }
 
+// Every channel the crew streams on, watched simultaneously —
+// each lane accepts a comma-separated list.
+const DEFAULT_CHANNELS: Channels = {
+  twitch: "fazebanks, blknoiz06",
+  kick: "fazebanks, blknoiz06",
+  x: "MarketBubble",
+};
+
 const PRESETS: { name: string; desc: string; channels: Channels }[] = [
   {
-    name: "Market Bubble",
-    desc: "the show — twitch.tv/fazebanks · kick.com/fazebanks · @MarketBubble",
-    channels: { twitch: "fazebanks", kick: "fazebanks", x: "MarketBubble" },
-  },
-  {
-    name: "Banks",
-    desc: "FaZe Banks — fazebanks on Twitch & Kick · @Banks on X",
-    channels: { twitch: "fazebanks", kick: "fazebanks", x: "Banks" },
-  },
-  {
-    name: "Ansem",
-    desc: "Ansem — blknoiz06 on Twitch & Kick · @blknoiz06 on X",
-    channels: { twitch: "blknoiz06", kick: "blknoiz06", x: "blknoiz06" },
+    name: "The crew",
+    desc: "Banks + Ansem + the show, all platforms at once",
+    channels: DEFAULT_CHANNELS,
   },
   {
     name: "Live demo",
@@ -42,16 +40,12 @@ const PRESETS: { name: string; desc: string; channels: Channels }[] = [
   },
 ];
 
-const DEFAULT_CHANNELS: Channels = {
-  twitch: "fazebanks",
-  kick: "fazebanks",
-  x: "MarketBubble",
-};
+const STORE_KEY = "bubblechat.channels.v2";
 
 function loadChannels(): Channels {
   if (typeof window === "undefined") return DEFAULT_CHANNELS;
   try {
-    const raw = localStorage.getItem("bubblechat.channels");
+    const raw = localStorage.getItem(STORE_KEY);
     if (raw) return { ...DEFAULT_CHANNELS, ...JSON.parse(raw) };
   } catch {
     // fall through to defaults
@@ -106,8 +100,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (hydrated)
-      localStorage.setItem("bubblechat.channels", JSON.stringify(channels));
+    if (hydrated) localStorage.setItem(STORE_KEY, JSON.stringify(channels));
   }, [channels, hydrated]);
 
   // periodic clock update so the msgs/min counters stay fresh
@@ -196,7 +189,7 @@ export default function App() {
             platform="twitch"
             prefix="twitch.tv/"
             value={channels.twitch}
-            placeholder="channel"
+            placeholder="channel, channel…"
             status={twitchStatus}
             rate={rate("twitch")}
             shown={shown.twitch}
@@ -209,7 +202,7 @@ export default function App() {
             platform="kick"
             prefix="kick.com/"
             value={channels.kick}
-            placeholder="channel"
+            placeholder="channel, channel…"
             status={kickStatus}
             rate={rate("kick")}
             shown={shown.kick}

@@ -16,6 +16,8 @@ export interface ChatMessage {
   ts: number;
   /** true when the message comes from the simulated X feed */
   simulated?: boolean;
+  /** originating channel (e.g. "fazebanks") when a lane watches several */
+  channel?: string;
 }
 
 export type ConnState = "idle" | "connecting" | "connected" | "error";
