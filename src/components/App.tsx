@@ -10,7 +10,11 @@ import { MessageRow } from "./MessageRow";
 import { SourceCard } from "./SourceCard";
 import { Ticker } from "./Ticker";
 import { BubbleIndex } from "./BubbleIndex";
+import { QuestionRadar } from "./QuestionRadar";
+import { RecapCard } from "./RecapCard";
 import { computeIndex } from "@/lib/sentiment";
+import { isQuestion, questionKey } from "@/lib/questions";
+import { heuristicRecap, buildTranscript } from "@/lib/recap";
 
 const MAX_MESSAGES = 400;
 
@@ -59,6 +63,9 @@ export default function App() {
   const [seenCount, setSeenCount] = useState(0);
   const [now, setNow] = useState(0);
   const [bubbleIdx, setBubbleIdx] = useState(50);
+  const [questions, setQuestions] = useState<ChatMessage[]>([]);
+  const [recap, setRecap] = useState({ open: false, loading: false, text: "", ai: false });
+  const seenQuestions = useRef(new Set<string>());
 
   const feedRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<ChatMessage[]>([]);
@@ -113,6 +120,13 @@ export default function App() {
       next.push(msg);
       return next;
     });
+    if (isQuestion(msg)) {
+      const key = questionKey(msg);
+      if (!seenQuestions.current.has(key)) {
+        seenQuestions.current.add(key);
+        setQuestions((prev) => [...prev.slice(-29), msg]);
+      }
+    }
   }, []);
 
   const live = hydrated && mode === "live";
@@ -155,8 +169,36 @@ export default function App() {
     if (m === mode) return;
     setMode(m);
     setMessages([]);
+    setQuestions([]);
+    seenQuestions.current.clear();
     setSeenCount(0);
     setStuck(true);
+  };
+
+  const runRecap = async () => {
+    setRecap({ open: true, loading: true, text: "", ai: false });
+    const msgs = messagesRef.current;
+    const transcript = buildTranscript(msgs, Date.now());
+    try {
+      const res = await fetch("/api/recap", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transcript }),
+      });
+      if (res.ok) {
+        const body = await res.json();
+        setRecap({ open: true, loading: false, text: body.summary, ai: true });
+        return;
+      }
+    } catch {
+      // fall through to heuristic
+    }
+    setRecap({
+      open: true,
+      loading: false,
+      text: heuristicRecap(msgs, Date.now()),
+      ai: false,
+    });
   };
 
   const unseen = stuck ? 0 : Math.max(0, visible.length - seenCount);
@@ -195,7 +237,7 @@ export default function App() {
       </header>
 
       {/* sources */}
-      <section className="mx-auto w-full max-w-5xl px-4">
+      <section className="mx-auto w-full max-w-6xl px-4">
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <SourceCard
             key={`tw-${channels.twitch}`}
@@ -272,19 +314,27 @@ export default function App() {
                 : "real-time connections"}
             </span>
           </div>
-          <span className="font-mono text-[10.5px] tabular-nums text-cream-dim">
-            volume <span className="text-lime">{totalRate}</span> msg/min ·{" "}
-            <span className="text-lime">{messages.length}</span> total
-          </span>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={runRecap}
+              className="rounded-md border border-[var(--border-cream-strong)] bg-black/30 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-lime transition-colors hover:bg-[var(--lime)] hover:text-black"
+            >
+              ✦ What did I miss?
+            </button>
+            <span className="font-mono text-[10.5px] tabular-nums text-cream-dim">
+              volume <span className="text-lime">{totalRate}</span> msg/min ·{" "}
+              <span className="text-lime">{messages.length}</span> total
+            </span>
+          </div>
         </div>
       </section>
 
       {/* feed */}
-      <main className="relative mx-auto mt-3 w-full max-w-5xl flex-1 overflow-hidden px-4 pb-4">
+      <main className="relative mx-auto mt-3 flex w-full max-w-6xl flex-1 gap-3 overflow-hidden px-4 pb-4">
         <div
           ref={feedRef}
           onScroll={onFeedScroll}
-          className="feed-scroll flex h-full flex-col gap-0.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-black/45 p-2.5"
+          className="feed-scroll flex h-full min-w-0 flex-1 flex-col gap-0.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-black/45 p-2.5"
         >
           {visible.length === 0 && (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
@@ -304,6 +354,20 @@ export default function App() {
             <MessageRow key={m.id} msg={m} />
           ))}
         </div>
+
+        <QuestionRadar
+          questions={questions}
+          onDismiss={(id) => setQuestions((prev) => prev.filter((q) => q.id !== id))}
+          onClear={() => setQuestions([])}
+        />
+
+        <RecapCard
+          open={recap.open}
+          loading={recap.loading}
+          text={recap.text}
+          ai={recap.ai}
+          onClose={() => setRecap((r) => ({ ...r, open: false }))}
+        />
 
         {!stuck && (
           <button

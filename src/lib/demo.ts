@@ -32,6 +32,10 @@ const TWITCH_MSGS = [
   "he's been right 5 weeks straight??", "polymarket odds just flipped 👀",
   "send it", "LET HIM COOK 🔥", "this is the only show i watch fr",
   "GET BETTER GET BETTER", "VIGOR TO 60", "POLL", "wagmi", "ratio + L + fade",
+  "banks what's your biggest position right now?",
+  "how do i enter the vibe code challenge?",
+  "is the chat aggregator winner announced thursday?",
+  "ansem what are you cooking this week?",
 ];
 
 const KICK_MSGS = [
@@ -41,6 +45,9 @@ const KICK_MSGS = [
   "thursday 1pm we lock in", "kick stream W", "odds looking juicy",
   "fade me i dare you", "rug? never heard of her", "full bubble mode 📈",
   "chat we eating good this week", "BUBBLE20 code claimed ✅",
+  "ansem thoughts on $ZEC here?",
+  "is $HYPE still a buy at these levels?",
+  "wen next episode? thursday right?",
 ];
 
 const X_MSGS = [
@@ -63,6 +70,8 @@ const X_MSGS = [
   "ansem explaining perps to banks is peak content",
   "speculation, attention, culture — the whole thesis in one feed",
   "odds just flipped on polymarket mid-sentence 👀",
+  "what was ansem's exact entry on $HYPE? anyone catch it?",
+  "did banks ever explain the $10k judging criteria?",
 ];
 
 const TWITCH_COLORS = [
