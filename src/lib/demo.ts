@@ -13,15 +13,15 @@ const TWITCH_USERS = [
 ];
 
 const KICK_USERS = [
-  "greenCandleGang", "kickedUpFed", "slotsenjoyer", "degenDuke", "user91",
-  "BasedBettor", "hypeman_hank", "juicedJoe", "antiFudArmy", "maxbet_marv",
-  "oneMoreSpin", "WAGERWADE", "ltcMaxi", "comebackCarl", "stakefan22",
+  "greenCandleGang", "kickedUpFed", "chartCheckCarl", "dipBuyerDee", "user91",
+  "BasedBuilder", "hypeman_hank", "longterm_joe", "antiFudArmy", "macro_marv",
+  "oneMoreCandle", "WATCHLISTWADE", "ltcMaxi", "comebackCarl", "spotonly_sam",
 ];
 
 const X_USERS = [
   "DegenCapital", "0xMags", "polywhale", "satsstacker21", "BubbleWatcher",
   "ctlurker", "OnchainOtis", "fadethecrowd", "MarketMaxi", "girliesofweb3",
-  "perp_walk", "thetagang_ted", "SolSurfer", "basedquant", "liquidity_larry",
+  "macro_walk", "longgame_ted", "SolSurfer", "basedquant", "liquidity_larry",
 ];
 
 const TWITCH_MSGS = [
@@ -29,7 +29,7 @@ const TWITCH_MSGS = [
   "KEKW", "PogChamp PogChamp", "no shot he just said that LULW",
   "clip it NOW", "this aggregator goes hard", "$BTC ripping rn",
   "modCheck where banks at", "first 🥚", "W stream", "actual alpha for once",
-  "he's been right 5 weeks straight??", "polymarket odds just flipped 👀",
+  "he's been right 5 weeks straight??", "chat sentiment just flipped 👀",
   "send it", "LET HIM COOK 🔥", "this is the only show i watch fr",
   "GET BETTER GET BETTER", "VIGOR TO 60", "POLL", "wagmi", "ratio + L + fade",
   "banks what's your biggest position right now?",
@@ -40,11 +40,11 @@ const TWITCH_MSGS = [
 
 const KICK_MSGS = [
   "HYPE just different 👀", "green candle gang rise up", "BANKS!!!",
-  "kick chat undefeated", "ansem alpha leaking again", "one more spin chat",
-  "$SOL printing", "this show pays my rent fr", "LFG 🟢", "max bet on ansem",
-  "thursday 1pm we lock in", "kick stream W", "odds looking juicy",
-  "fade me i dare you", "rug? never heard of her", "full bubble mode 📈",
-  "chat we eating good this week", "BUBBLE20 code claimed ✅",
+  "kick chat undefeated", "ansem alpha leaking again", "one more candle then bed",
+  "$SOL printing", "this show is free alpha fr", "LFG 🟢", "all eyes on ansem",
+  "thursday 1pm we lock in", "kick stream W", "charts looking juicy",
+  "doubt me i dare you", "rug? never heard of her", "full bubble mode 📈",
+  "chat we eating good this week", "notification squad checked in ✅",
   "ansem thoughts on $ZEC here?",
   "is $HYPE still a buy at these levels?",
   "wen next episode? thursday right?",
@@ -52,14 +52,14 @@ const KICK_MSGS = [
 
 const X_MSGS = [
   "Banks and Ansem cooking again on Market Bubble 🔥",
-  "polymarket odds moving live while they talk, this show is different",
+  "market sentiment moving live while they talk, this show is different",
   "ansem just called the exact top again. unreal",
   "watching market bubble instead of my own positions, no regrets",
   "this is the only show where chat is actually alpha",
   "$BTC ripping while banks reads superchats lmaooo",
-  "the prediction market angle is so underrated",
+  "the live-markets angle is so underrated",
   "ansem's solana take aged perfectly btw",
-  "who else got the polymarket picks from last episode? printed 📈",
+  "who else caught the research from last episode? aged perfectly 📈",
   "banks saying he stares at twitch with no idea what twitter is saying… not anymore",
   "unified chat when? oh wait, this is it",
   "vibe code challenge entries looking insane already",
@@ -67,9 +67,9 @@ const X_MSGS = [
   "$SOL chart looking like the market bubble logo rn",
   "chat moving too fast on three platforms, someone cooked with this app",
   "the $10k bounty was the best marketing spend of the year",
-  "ansem explaining perps to banks is peak content",
+  "ansem explaining market structure to banks is peak content",
   "speculation, attention, culture — the whole thesis in one feed",
-  "odds just flipped on polymarket mid-sentence 👀",
+  "room sentiment flipped mid-sentence 👀",
   "what was ansem's exact entry on $HYPE? anyone catch it?",
   "did banks ever explain the $10k judging criteria?",
 ];

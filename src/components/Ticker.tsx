@@ -5,7 +5,7 @@ const ITEMS = [
   "ONE REAL-TIME FEED",
   "MARKET BUBBLE",
   "LIVE THURSDAYS · 1PM PT",
-  "SPECULATION · ATTENTION · CULTURE",
+  "MARKETS · ATTENTION · CULTURE",
 ];
 
 export function Ticker() {
