@@ -30,7 +30,7 @@ const DEFAULT_CHANNELS: Channels = {
 
 type Mode = "demo" | "live";
 
-const STORE_KEY = "bubblechat.channels.v2";
+const STORE_KEY = "bubblechat.channels.v3";
 const MODE_KEY = "bubblechat.mode";
 
 function loadChannels(): Channels {

@@ -77,7 +77,7 @@ export function SourceCard({
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className={`flex items-center gap-2 ${disabled ? "hidden" : ""}`}>
         <span className="shrink-0 font-mono text-[12px] text-cream-dim/70">
           {prefix}
         </span>
