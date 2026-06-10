@@ -20,12 +20,22 @@ interface Channels {
 const PRESETS: { name: string; desc: string; channels: Channels }[] = [
   {
     name: "Market Bubble",
-    desc: "the show's channels",
+    desc: "the show — twitch.tv/fazebanks · kick.com/fazebanks · @MarketBubble",
     channels: { twitch: "fazebanks", kick: "fazebanks", x: "MarketBubble" },
   },
   {
-    name: "Always-live demo",
-    desc: "guaranteed busy chats",
+    name: "Banks",
+    desc: "FaZe Banks — fazebanks on Twitch & Kick · @Banks on X",
+    channels: { twitch: "fazebanks", kick: "fazebanks", x: "Banks" },
+  },
+  {
+    name: "Ansem",
+    desc: "Ansem — blknoiz06 on Twitch & Kick · @blknoiz06 on X",
+    channels: { twitch: "blknoiz06", kick: "blknoiz06", x: "blknoiz06" },
+  },
+  {
+    name: "Live demo",
+    desc: "guaranteed busy chats for a quick demo",
     channels: { twitch: "xqc", kick: "xqc", x: "MarketBubble" },
   },
 ];
@@ -128,24 +138,29 @@ export default function App() {
   const unseen = stuck ? 0 : Math.max(0, visible.length - seenCount);
   const totalRate = rate("twitch") + rate("kick") + rate("x");
 
+  // an open chat with no traffic usually just means the streamer is offline
+  const quietHint = (platform: Platform, state: string) =>
+    state === "connected" && rate(platform) === 0
+      ? "quiet — flows when they're live"
+      : undefined;
+
   return (
-    <div className="flex h-screen flex-col">
+    <div className="relative z-10 flex h-screen flex-col">
       <Ticker />
 
-      {/* masthead */}
-      <header className="px-4 pb-3 pt-4 text-center sm:pt-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.45em] text-gold-dim">
-          Market Bubble presents
-        </p>
-        <h1 className="gold-title mt-1 text-3xl font-bold sm:text-4xl">
-          Bubble Chat
-        </h1>
-        <p className="mt-1.5 text-[12px] text-ink-dim">
-          Twitch <span className="text-gold-dim">✦</span> X{" "}
-          <span className="text-gold-dim">✦</span> Kick — every voice on the
-          floor, one real-time feed
-        </p>
-        <div className="gold-rule mx-auto mt-3 max-w-3xl" />
+      {/* masthead — the business card */}
+      <header className="flex justify-center px-4 pb-4 pt-5">
+        <div className="biz-card w-full max-w-md px-8 py-5 text-center">
+          <p className="card-sub font-mono text-[8.5px] uppercase">
+            Speculation · Attention · Culture
+          </p>
+          <h1 className="card-logo mt-1 text-[34px] leading-none">
+            Bubble&nbsp;Chat
+          </h1>
+          <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#5c5546]">
+            Twitch · X · Kick — one real-time feed
+          </p>
+        </div>
       </header>
 
       {/* sources */}
@@ -162,6 +177,7 @@ export default function App() {
             shown={shown.twitch}
             onApply={(v) => setChannels((c) => ({ ...c, twitch: v }))}
             onToggleShown={() => setShown((s) => ({ ...s, twitch: !s.twitch }))}
+            hint={quietHint("twitch", twitchStatus.state)}
           />
           <SourceCard
             key={`k-${channels.kick}`}
@@ -174,7 +190,11 @@ export default function App() {
             shown={shown.kick}
             onApply={(v) => setChannels((c) => ({ ...c, kick: v }))}
             onToggleShown={() => setShown((s) => ({ ...s, kick: !s.kick }))}
-            hint={kickStatus.state === "error" ? "try another channel" : undefined}
+            hint={
+              kickStatus.state === "error"
+                ? "try another channel"
+                : quietHint("kick", kickStatus.state)
+            }
           />
           <SourceCard
             key={`x-${channels.x}`}
@@ -192,22 +212,21 @@ export default function App() {
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {PRESETS.map((p) => (
               <button
                 key={p.name}
                 onClick={() => setChannels(p.channels)}
                 title={p.desc}
-                className="rounded-md border border-[var(--border-gold)] bg-black/30 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-gold-bright/80 transition-colors hover:border-[var(--border-gold-strong)] hover:text-gold-bright"
+                className="rounded-md border border-[var(--border-cream)] bg-black/30 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-cream/75 transition-colors hover:border-[var(--border-cream-strong)] hover:text-lime"
               >
                 {p.name}
               </button>
             ))}
           </div>
-          <span className="font-mono text-[10.5px] tabular-nums text-ink-dim">
-            volume{" "}
-            <span className="text-gold-bright">{totalRate}</span> msg/min ·{" "}
-            <span className="text-gold-bright">{messages.length}</span> total
+          <span className="font-mono text-[10.5px] tabular-nums text-cream-dim">
+            volume <span className="text-lime">{totalRate}</span> msg/min ·{" "}
+            <span className="text-lime">{messages.length}</span> total
           </span>
         </div>
       </section>
@@ -217,14 +236,19 @@ export default function App() {
         <div
           ref={feedRef}
           onScroll={onFeedScroll}
-          className="feed-scroll flex h-full flex-col gap-1.5 overflow-y-auto rounded-xl border border-[var(--border-gold)] bg-black/30 p-3"
+          className="feed-scroll flex h-full flex-col gap-1.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-black/45 p-3"
         >
           {visible.length === 0 && (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
-              <p className="gold-title text-xl">Waiting for the floor to open…</p>
-              <p className="max-w-sm text-[12px] text-ink-dim">
-                Messages stream in live as they hit Twitch, X, and Kick. Pick a
-                preset above or point any source at a busier channel.
+              <p className="font-serif text-2xl text-cream">
+                Waiting for the floor to open…
+              </p>
+              <p className="max-w-md text-[12.5px] leading-relaxed text-cream-dim">
+                You&apos;re connected — messages appear the moment anyone chats.
+                Quiet Twitch/Kick lanes usually mean the streamer is offline
+                (the show is live Thursdays 1PM PT). Hit{" "}
+                <span className="text-lime">Live demo</span> above to watch the
+                feed run on busy channels right now.
               </p>
             </div>
           )}
@@ -241,15 +265,15 @@ export default function App() {
               const el = feedRef.current;
               if (el) el.scrollTop = el.scrollHeight;
             }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-[var(--border-gold-strong)] bg-black/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-gold-bright shadow-[0_0_20px_rgba(212,175,55,0.25)] backdrop-blur transition-transform hover:scale-105"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-[var(--border-cream-strong)] bg-black/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-lime shadow-[0_0_20px_rgba(232,255,156,0.18)] backdrop-blur transition-transform hover:scale-105"
           >
             ↓ {unseen > 0 ? `${unseen} new — ` : ""}back to live
           </button>
         )}
       </main>
 
-      <footer className="border-t border-[var(--border-gold)] bg-black/40 py-1.5 text-center font-mono text-[9.5px] uppercase tracking-[0.3em] text-gold-dim/80">
-        Built for the $10,000 Vibe Code Challenge · Market Bubble
+      <footer className="border-t border-[var(--border-cream)] bg-black/45 py-1.5 text-center font-mono text-[9.5px] uppercase tracking-[0.3em] text-cream-dim/85">
+        Live · Thursdays · 1PM PT — built for the $10,000 Vibe Code Challenge
       </footer>
     </div>
   );

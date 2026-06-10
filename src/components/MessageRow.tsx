@@ -23,11 +23,11 @@ export const MessageRow = memo(function MessageRow({
       <div className="min-w-0 flex-1 text-[13.5px] leading-relaxed">
         <span
           className="mr-2 font-mono font-semibold"
-          style={{ color: msg.color || "var(--ink-dim)" }}
+          style={{ color: msg.color || "var(--cream-dim)" }}
         >
           {msg.platform === "x" ? `@${msg.user}` : msg.user}
         </span>
-        <span className="break-words text-ink/90">
+        <span className="break-words text-cream/90">
           {msg.segments.map((seg, i) =>
             seg.kind === "emote" ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -44,7 +44,7 @@ export const MessageRow = memo(function MessageRow({
           )}
         </span>
       </div>
-      <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-ink-dim/60">
+      <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-cream-dim/60">
         {timeOf(msg.ts)}
       </span>
     </div>

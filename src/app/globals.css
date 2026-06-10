@@ -1,31 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #080604;
-  --bg-panel: rgba(255, 248, 230, 0.025);
-  --border-gold: rgba(212, 175, 55, 0.18);
-  --border-gold-strong: rgba(212, 175, 55, 0.45);
-  --gold: #d4af37;
-  --gold-bright: #f3dfa5;
-  --gold-dim: #8a7340;
-  --ink: #e9e2d0;
-  --ink-dim: #9a917c;
+  /* Market Bubble brand — dark walnut, cream card stock, pale lime accent */
+  --wood-dark: #0d0805;
+  --wood: #1a110a;
+  --wood-light: #2b1c10;
+  --card: #ece5d3;
+  --card-shade: #d8cfba;
+  --inkblack: #15120d;
+  --cream: #ece5d3;
+  --cream-dim: #a89f8a;
+  --lime: #e8ff9c;
+  --border-cream: rgba(236, 229, 211, 0.14);
+  --border-cream-strong: rgba(236, 229, 211, 0.38);
   --twitch: #9146ff;
   --kick: #53fc18;
   --x: #e7e9ea;
 }
 
 @theme inline {
-  --color-gold: var(--gold);
-  --color-gold-bright: var(--gold-bright);
-  --color-gold-dim: var(--gold-dim);
-  --color-ink: var(--ink);
-  --color-ink-dim: var(--ink-dim);
+  --color-cream: var(--cream);
+  --color-cream-dim: var(--cream-dim);
+  --color-lime: var(--lime);
+  --color-card: var(--card);
+  --color-inkblack: var(--inkblack);
   --color-twitch: var(--twitch);
   --color-kick: var(--kick);
   --color-xwhite: var(--x);
-  --font-serif: var(--font-playfair);
-  --font-sans: var(--font-inter);
+  --font-serif: var(--font-garamond);
+  --font-sans: var(--font-dmsans);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -35,30 +38,66 @@ body {
 }
 
 body {
+  /* walnut desk: layered warm gradients + faint grain */
   background:
-    radial-gradient(1200px 500px at 50% -10%, rgba(212, 175, 55, 0.07), transparent 60%),
-    radial-gradient(900px 600px at 85% 110%, rgba(120, 70, 20, 0.08), transparent 55%),
-    radial-gradient(900px 600px at 10% 110%, rgba(212, 175, 55, 0.04), transparent 55%),
-    var(--bg);
-  color: var(--ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
+    radial-gradient(1400px 700px at 50% -20%, rgba(120, 78, 40, 0.22), transparent 60%),
+    radial-gradient(1000px 800px at 110% 110%, rgba(60, 35, 16, 0.5), transparent 60%),
+    radial-gradient(1000px 800px at -10% 110%, rgba(60, 35, 16, 0.4), transparent 60%),
+    linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+  color: var(--cream);
+  font-family: var(--font-dmsans), system-ui, sans-serif;
   overflow: hidden;
+  position: relative;
 }
 
-/* ---------- gold engraved headline ---------- */
-.gold-title {
-  font-family: var(--font-playfair), serif;
-  background: linear-gradient(180deg, #fdf2cb 0%, #e9c96a 38%, #a87c28 55%, #f3dfa5 75%, #caa64a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.25));
-  letter-spacing: 0.04em;
+/* wood grain — subtle horizontal striations */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    93deg,
+    transparent 0px,
+    rgba(0, 0, 0, 0.13) 2px,
+    transparent 5px,
+    rgba(255, 220, 180, 0.012) 8px,
+    transparent 13px
+  );
+  z-index: 0;
 }
 
-.gold-rule {
+/* ---------- the business card ---------- */
+.biz-card {
+  background:
+    linear-gradient(168deg, #f1ebdb 0%, var(--card) 45%, var(--card-shade) 100%);
+  color: var(--inkblack);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 14px 34px -12px rgba(0, 0, 0, 0.85),
+    0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.card-logo {
+  font-family: var(--font-garamond), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--inkblack);
+  /* letterpress */
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.card-sub {
+  color: #5c5546;
+  letter-spacing: 0.32em;
+}
+
+.cream-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-gold-strong) 20%, var(--border-gold-strong) 80%, transparent);
+  background: linear-gradient(90deg, transparent, var(--border-cream-strong) 20%, var(--border-cream-strong) 80%, transparent);
 }
 
 /* ---------- ticker tape ---------- */
@@ -85,7 +124,7 @@ body {
 
 /* ---------- status dot pulse ---------- */
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 var(--pulse-color, rgba(83, 252, 24, 0.5)); }
+  0%, 100% { box-shadow: 0 0 0 0 var(--pulse-color, rgba(232, 255, 156, 0.5)); }
   50% { box-shadow: 0 0 0 5px transparent; }
 }
 
@@ -96,13 +135,13 @@ body {
 /* ---------- scrollbar ---------- */
 .feed-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+  scrollbar-color: rgba(236, 229, 211, 0.3) transparent;
 }
 .feed-scroll::-webkit-scrollbar {
   width: 8px;
 }
 .feed-scroll::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.25);
+  background: rgba(236, 229, 211, 0.22);
   border-radius: 4px;
 }
 .feed-scroll::-webkit-scrollbar-track {
@@ -111,16 +150,16 @@ body {
 
 /* ---------- inputs ---------- */
 .field {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid var(--border-gold);
-  color: var(--ink);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-cream);
+  color: var(--cream);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .field:focus {
   outline: none;
-  border-color: var(--border-gold-strong);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+  border-color: var(--border-cream-strong);
+  box-shadow: 0 0 0 3px rgba(232, 255, 156, 0.1);
 }
 .field::placeholder {
-  color: rgba(154, 145, 124, 0.55);
+  color: rgba(168, 159, 138, 0.5);
 }

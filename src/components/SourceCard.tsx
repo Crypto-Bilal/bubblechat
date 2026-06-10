@@ -7,8 +7,8 @@ import { PlatformIcon } from "./PlatformBadge";
 
 const STATE_COLOR: Record<SourceStatus["state"], string> = {
   idle: "#6b6453",
-  connecting: "#e9c96a",
-  connected: "#53fc18",
+  connecting: "#d8cfba",
+  connected: "#e8ff9c",
   error: "#ff5c5c",
 };
 
@@ -50,8 +50,8 @@ export function SourceCard({
 
   return (
     <div
-      className={`flex-1 rounded-xl border bg-[var(--bg-panel)] p-3 transition-opacity ${shown ? "" : "opacity-45"}`}
-      style={{ borderColor: "var(--border-gold)" }}
+      className={`flex-1 rounded-xl border bg-[rgba(0,0,0,0.35)] p-3 transition-opacity ${shown ? "" : "opacity-45"}`}
+      style={{ borderColor: "var(--border-cream)" }}
     >
       <div className="mb-2 flex items-center justify-between">
         <span
@@ -62,13 +62,13 @@ export function SourceCard({
           {meta.label}
         </span>
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[10px] tabular-nums text-ink-dim">
+          <span className="font-mono text-[10px] tabular-nums text-cream-dim">
             {rate}/min
           </span>
           <button
             onClick={onToggleShown}
             title={shown ? "Hide from feed" : "Show in feed"}
-            className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-ink-dim transition-colors hover:border-[var(--border-gold-strong)] hover:text-gold-bright"
+            className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-cream-dim transition-colors hover:border-[var(--border-cream-strong)] hover:text-lime"
           >
             {shown ? "on" : "off"}
           </button>
@@ -76,7 +76,7 @@ export function SourceCard({
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="shrink-0 font-mono text-[12px] text-ink-dim/70">
+        <span className="shrink-0 font-mono text-[12px] text-cream-dim/70">
           {prefix}
         </span>
         <input
@@ -102,7 +102,7 @@ export function SourceCard({
             } as React.CSSProperties
           }
         />
-        <span className="truncate font-mono text-[10px] text-ink-dim">
+        <span className="truncate font-mono text-[10px] text-cream-dim">
           {stateLabel}
           {hint ? ` — ${hint}` : ""}
         </span>

@@ -13,8 +13,17 @@ A unified chat aggregator built for the [Market Bubble](https://www.marketbubble
   - **Twitch** connects straight from your browser to Twitch's anonymous IRC WebSocket (`irc-ws.chat.twitch.tv`) with emote rendering and username colors.
   - **Kick** connects to Kick's public Pusher WebSocket with emote rendering, after a tiny server-side proxy resolves the channel's chatroom id (Kick blocks cross-origin browser calls).
   - **X** runs in a clearly-labeled simulated demo mode by default (the X API can't read tweets without a paid tier). Drop a bearer token in `.env` and the lane flips to live polling of real posts automatically.
-- **Channel picker** — point each lane at any channel. Defaults to the Market Bubble crew (`twitch.tv/fazebanks`, `kick.com/fazebanks`, `MarketBubble` on X), with one-click presets including an "always-live" demo mode for guaranteed busy chats.
-- **Trading-floor stats** — per-source msgs/min, total volume, connection status with live indicators.
+- **Channel picker + crew presets** — point each lane at any channel, or use one-click presets:
+  | Preset | Twitch | Kick | X |
+  |---|---|---|---|
+  | **Market Bubble** (default) | `fazebanks` | `fazebanks` | `MarketBubble` |
+  | **Banks** | `fazebanks` | `fazebanks` | `Banks` |
+  | **Ansem** | `blknoiz06` | `blknoiz06` | `blknoiz06` |
+  | **Live demo** | `xqc` | `xqc` | `MarketBubble` |
+
+  (The show also posts on TikTok and Spotify, but those have no live chat — every chat-capable platform is covered.)
+- **On-brand design** — built to match Market Bubble's actual identity: the dark walnut desk, the cream letterpress business card, EB Garamond serif, DM Sans body, and their pale-lime accent, straight from marketbubble.com's design tokens.
+- **Trading-floor stats** — per-source msgs/min, total volume, connection status with live indicators, and honest "quiet — flows when they're live" hints when a connected channel is offline.
 - **Smart autoscroll** — pins to live; scroll up to read history and a "back to live" pill tracks what you missed.
 - **Per-source filters** — toggle any platform in or out of the feed without disconnecting.
 
