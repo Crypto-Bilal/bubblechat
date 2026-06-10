@@ -8,6 +8,8 @@ import { useXFeed } from "@/hooks/useXFeed";
 import { MessageRow } from "./MessageRow";
 import { SourceCard } from "./SourceCard";
 import { Ticker } from "./Ticker";
+import { BubbleIndex } from "./BubbleIndex";
+import { computeIndex } from "@/lib/sentiment";
 
 const MAX_MESSAGES = 400;
 
@@ -70,8 +72,24 @@ export default function App() {
   const [stuck, setStuck] = useState(true);
   const [seenCount, setSeenCount] = useState(0);
   const [now, setNow] = useState(0);
+  const [bubbleIdx, setBubbleIdx] = useState(50);
 
   const feedRef = useRef<HTMLDivElement>(null);
+  const messagesRef = useRef<ChatMessage[]>([]);
+  useEffect(() => {
+    messagesRef.current = messages;
+  });
+
+  // smooth the Bubble Index with an EMA so the needle glides
+  useEffect(() => {
+    const t = setInterval(() => {
+      setBubbleIdx((prev) => {
+        const raw = computeIndex(messagesRef.current, Date.now());
+        return prev + 0.35 * (raw - prev);
+      });
+    }, 1500);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     // microtask defers the setState out of the synchronous effect body,
@@ -150,16 +168,20 @@ export default function App() {
 
       {/* masthead — the business card */}
       <header className="flex justify-center px-4 pb-4 pt-5">
-        <div className="biz-card w-full max-w-md px-8 py-5 text-center">
-          <p className="card-sub font-mono text-[8.5px] uppercase">
-            Speculation · Attention · Culture
-          </p>
-          <h1 className="card-logo mt-1 text-[34px] leading-none">
-            Bubble&nbsp;Chat
-          </h1>
-          <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#5c5546]">
-            Twitch · X · Kick — one real-time feed
-          </p>
+        <div className="biz-card flex w-full max-w-2xl flex-col items-center gap-3 px-8 py-4 sm:flex-row sm:justify-between sm:gap-8">
+          <div className="text-center sm:text-left">
+            <p className="card-sub font-mono text-[8.5px] uppercase">
+              Speculation · Attention · Culture
+            </p>
+            <h1 className="card-logo mt-1 text-[34px] leading-none">
+              Bubble&nbsp;Chat
+            </h1>
+            <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#5c5546]">
+              Twitch · X · Kick — one real-time feed
+            </p>
+          </div>
+          <div className="hidden h-20 w-px bg-[#15120d1f] sm:block" />
+          <BubbleIndex value={bubbleIdx} />
         </div>
       </header>
 
