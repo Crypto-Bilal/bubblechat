@@ -77,9 +77,9 @@ export const MessageRow = memo(function MessageRow({
 
   return (
     <div
-      className="msg-row group relative flex items-start gap-2.5 rounded-lg py-1.5 pl-3.5 pr-2.5 transition-colors hover:bg-white/[0.04]"
+      className="msg-row group relative flex items-start gap-2.5 rounded-lg py-1.5 pl-3.5 pr-2.5 transition-[filter] hover:brightness-125"
       style={{
-        background: `linear-gradient(90deg, color-mix(in srgb, ${meta.color} 5%, transparent), transparent 36%)`,
+        background: `color-mix(in srgb, ${meta.color} 4.5%, transparent)`,
       }}
     >
       {/* platform edge */}
@@ -88,23 +88,17 @@ export const MessageRow = memo(function MessageRow({
         style={{ background: meta.color, opacity: 0.65 }}
       />
 
-      {/* avatar with platform chip */}
-      <span className="relative mt-px shrink-0">
-        <span
-          className="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[12px] font-bold text-black/70"
-          style={{
-            background: `linear-gradient(135deg, hsl(${hue} 55% 72%), hsl(${(hue + 40) % 360} 60% 48%))`,
-          }}
-        >
-          {msg.user.charAt(0).toUpperCase()}
-        </span>
-        <span
-          className="absolute -bottom-1 -right-1 flex h-[15px] w-[15px] items-center justify-center rounded-full border border-black/70 bg-[#141412]"
-          style={{ color: meta.color }}
-          title={meta.label + (msg.simulated ? " (simulated)" : "")}
-        >
-          <PlatformIcon platform={msg.platform} size={8.5} />
-        </span>
+      {/* platform logo */}
+      <span
+        className="mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+        style={{
+          color: meta.color,
+          background: `color-mix(in srgb, ${meta.color} 11%, transparent)`,
+          border: `1px solid color-mix(in srgb, ${meta.color} 30%, transparent)`,
+        }}
+        title={meta.label + (msg.simulated ? " (simulated)" : "")}
+      >
+        <PlatformIcon platform={msg.platform} size={14} />
       </span>
 
       {/* body */}
