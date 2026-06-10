@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💬 Bubble Chat
 
-## Getting Started
+**Twitch ✦ X ✦ Kick — every voice on the floor, one real-time feed.**
 
-First, run the development server:
+A unified chat aggregator built for the [Market Bubble](https://www.marketbubble.com/) **$10,000 Vibe Code Challenge**. Banks stares at Twitch with no idea what Twitter is saying — this fixes that. One feed, three platforms, source labels on every message.
+
+![Bubble Chat](docs/screenshot.png)
+
+## ✨ What it does
+
+- **One live feed** — messages from Twitch chat, Kick chat, and X stream into a single chronological feed in real time, each tagged with its source platform.
+- **Real connections, no API keys** — Twitch and Kick are genuinely live out of the box:
+  - **Twitch** connects straight from your browser to Twitch's anonymous IRC WebSocket (`irc-ws.chat.twitch.tv`) with emote rendering and username colors.
+  - **Kick** connects to Kick's public Pusher WebSocket with emote rendering, after a tiny server-side proxy resolves the channel's chatroom id (Kick blocks cross-origin browser calls).
+  - **X** runs in a clearly-labeled simulated demo mode by default (the X API can't read tweets without a paid tier). Drop a bearer token in `.env` and the lane flips to live polling of real posts automatically.
+- **Channel picker** — point each lane at any channel. Defaults to the Market Bubble crew (`twitch.tv/fazebanks`, `kick.com/fazebanks`, `MarketBubble` on X), with one-click presets including an "always-live" demo mode for guaranteed busy chats.
+- **Trading-floor stats** — per-source msgs/min, total volume, connection status with live indicators.
+- **Smart autoscroll** — pins to live; scroll up to read history and a "back to live" pill tracks what you missed.
+- **Per-source filters** — toggle any platform in or out of the feed without disconnecting.
+
+## 🚀 Quickstart
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). That's it — Twitch and Kick are live immediately, no configuration needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Going live on X (optional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env
+# add your token (Basic tier or above):
+# X_BEARER_TOKEN=AAAA...
+npm run dev
+```
 
-## Learn More
+The X lane automatically switches from demo mode to polling the real recent-search API for your query.
 
-To learn more about Next.js, take a look at the following resources:
+## 🏗 How it works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+Browser ──────────────────────────────────────────────┐
+  ├─ wss://irc-ws.chat.twitch.tv     (Twitch, direct) │  unified
+  ├─ wss://ws-us2.pusher.com         (Kick, direct)   ├─ feed +
+  └─ /api/x  ──► api.x.com           (X, via server)  │  source
+Server                                                │  labels
+  └─ /api/kick ──► kick.com/api/v2   (chatroom lookup)┘
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/hooks/useTwitchChat.ts` — anonymous IRC over WebSocket, IRCv3 tag parsing (display names, colors, emote ranges), auto-reconnect with backoff.
+- `src/hooks/useKickChat.ts` — Pusher protocol subscription to `chatrooms.{id}.v2`, `[emote:id:name]` parsing, auto-reconnect.
+- `src/hooks/useXFeed.ts` — live polling when a token exists, labeled simulation when it doesn't.
+- `src/app/api/kick/route.ts` — slug → chatroom id resolution with a Cloudflare-resilient fallback chain and permanent in-memory caching.
+- `src/app/api/x/route.ts` — X recent-search proxy; keeps the token server-side.
 
-## Deploy on Vercel
+Built with Next.js 16, React, TypeScript, and Tailwind CSS.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎬 The challenge
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **BUILD:** Unified chat aggregator — Twitch + X + Kick in one real-time feed with source labels.
+> **WIN:** $10,000 · **DEADLINE:** June 11th
+
+Hosted by [@MarketBubble](https://x.com/marketbubble) — Banks ([@Banks](https://x.com/Banks)) and Ansem ([@blknoiz06](https://x.com/blknoiz06)), live Thursdays 1PM PT on [twitch.tv/fazebanks](https://twitch.tv/fazebanks).
+
+## 📄 License
+
+MIT
