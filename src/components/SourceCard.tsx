@@ -52,7 +52,7 @@ export function SourceCard({
 
   return (
     <div
-      className={`flex-1 rounded-xl border bg-[rgba(0,0,0,0.35)] p-3 transition-opacity ${shown ? "" : "opacity-45"}`}
+      className={`flex-1 rounded-xl border bg-white/[0.045] p-3 transition-opacity ${shown ? "" : "opacity-45"}`}
       style={{ borderColor: "var(--border-cream)" }}
     >
       <div className="mb-2 flex items-center justify-between">

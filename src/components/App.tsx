@@ -301,7 +301,7 @@ export default function App() {
                   className={`px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider transition-colors ${
                     mode === m
                       ? "bg-[var(--lime)] font-bold text-black"
-                      : "bg-black/30 text-cream/65 hover:text-cream"
+                      : "bg-white/[0.05] text-cream/65 hover:text-cream"
                   }`}
                 >
                   {m === "demo" ? "Demo display" : "Live chats"}
@@ -317,7 +317,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <button
               onClick={runRecap}
-              className="rounded-md border border-[var(--border-cream-strong)] bg-black/30 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-lime transition-colors hover:bg-[var(--lime)] hover:text-black"
+              className="rounded-md border border-[var(--border-cream-strong)] bg-white/[0.05] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-lime transition-colors hover:bg-[var(--lime)] hover:text-black"
             >
               ✦ What did I miss?
             </button>
@@ -334,7 +334,7 @@ export default function App() {
         <div
           ref={feedRef}
           onScroll={onFeedScroll}
-          className="feed-scroll flex h-full min-w-0 flex-1 flex-col gap-0.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-black/45 p-2.5"
+          className="feed-scroll flex h-full min-w-0 flex-1 flex-col gap-0.5 overflow-y-auto rounded-xl border border-[var(--border-cream)] bg-white/[0.035] p-2.5"
         >
           {visible.length === 0 && (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
@@ -384,7 +384,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[var(--border-cream)] bg-black/45 py-1.5 text-center font-mono text-[9.5px] uppercase tracking-[0.3em] text-cream-dim/85">
+      <footer className="border-t border-[var(--border-cream)] bg-black/25 py-1.5 text-center font-mono text-[9.5px] uppercase tracking-[0.3em] text-cream-dim/85">
         Live · Thursdays · 1PM PT — built for the $10,000 Vibe Code Challenge
       </footer>
     </div>

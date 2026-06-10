@@ -11,7 +11,7 @@ const ITEMS = [
 export function Ticker() {
   const run = ITEMS.map((t) => `${t}`).join("   ◆   ");
   return (
-    <div className="relative overflow-hidden border-b border-[var(--border-cream)] bg-black/40 py-1.5">
+    <div className="relative overflow-hidden border-b border-[var(--border-cream)] bg-black/25 py-1.5">
       <div className="ticker-track font-mono text-[10px] font-medium tracking-[0.25em] text-cream-dim">
         <span className="px-4">{run}</span>
         <span className="px-4" aria-hidden>

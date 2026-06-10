@@ -4,20 +4,20 @@
   /* Market Bubble brand — black broadcast frame, silver paper, embossed ink.
      Blacks/greys from marketbubble.com tokens (#0a0a0a/#0f0f0f/#121212/#858585),
      lime #e8ff9c from their tokens, market red/green + red script from show art. */
-  --black-deep: #0a0a0a;
-  --black: #0f0f0f;
-  --black-soft: #121212;
-  --card: #e9e9e6;
-  --card-shade: #d2d2cd;
+  --black-deep: #101012;
+  --black: #15151a;
+  --black-soft: #1b1b20;
+  --card: #cfcfcb;
+  --card-shade: #b3b3af;
   --inkblack: #141412;
-  --cream: #e9e9e6;
-  --cream-dim: #858585;
+  --cream: #dededa;
+  --cream-dim: #8f8f8d;
   --lime: #e8ff9c;
   --script-red: #c52f21;
   --mkt-green: #2e9e5b;
   --mkt-red: #d24840;
-  --border-cream: rgba(233, 233, 230, 0.13);
-  --border-cream-strong: rgba(233, 233, 230, 0.36);
+  --border-cream: rgba(222, 222, 218, 0.14);
+  --border-cream-strong: rgba(222, 222, 218, 0.34);
   --twitch: #9146ff;
   --kick: #53fc18;
   --x: #e7e9ea;
@@ -43,18 +43,20 @@ body {
 }
 
 body {
-  /* broadcast black: cold vignette over near-black */
+  /* graphite studio: a soft spotlight falls from the top onto the card,
+     fading into brushed charcoal — like the desk shot on marketbubble.com */
   background:
-    radial-gradient(1400px 700px at 50% -20%, rgba(255, 255, 255, 0.05), transparent 60%),
-    radial-gradient(1100px 800px at 50% 120%, rgba(255, 255, 255, 0.025), transparent 55%),
-    linear-gradient(180deg, var(--black-soft) 0%, var(--black-deep) 100%);
+    radial-gradient(1100px 480px at 50% -8%, rgba(216, 216, 212, 0.16), transparent 62%),
+    radial-gradient(1600px 900px at 50% 18%, rgba(190, 190, 188, 0.06), transparent 60%),
+    radial-gradient(1200px 800px at 50% 115%, rgba(255, 255, 255, 0.03), transparent 55%),
+    linear-gradient(180deg, var(--black-soft) 0%, var(--black) 45%, var(--black-deep) 100%);
   color: var(--cream);
   font-family: var(--font-dmsans), system-ui, sans-serif;
   overflow: hidden;
   position: relative;
 }
 
-/* faint scanline grain, like the broadcast frame */
+/* faint brushed-metal grain */
 body::before {
   content: "";
   position: fixed;
@@ -63,9 +65,9 @@ body::before {
   background: repeating-linear-gradient(
     0deg,
     transparent 0px,
-    rgba(255, 255, 255, 0.012) 1px,
+    rgba(255, 255, 255, 0.015) 1px,
     transparent 3px,
-    rgba(0, 0, 0, 0.18) 6px,
+    rgba(0, 0, 0, 0.1) 6px,
     transparent 9px
   );
   z-index: 0;
@@ -73,14 +75,18 @@ body::before {
 
 /* ---------- the business card ---------- */
 .biz-card {
+  /* banner silver, with a brushed sheen sweeping across */
   background:
-    linear-gradient(168deg, #f0f0ed 0%, var(--card) 45%, var(--card-shade) 100%);
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.30) 50%, transparent 62%),
+    linear-gradient(168deg, #dcdcd8 0%, var(--card) 45%, var(--card-shade) 100%);
   color: var(--inkblack);
   border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.25) inset,
-    0 14px 34px -12px rgba(0, 0, 0, 0.85),
-    0 3px 10px rgba(0, 0, 0, 0.5);
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -8px 22px -14px rgba(0, 0, 0, 0.5) inset,
+    0 18px 40px -16px rgba(0, 0, 0, 0.9),
+    0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .card-logo {
@@ -95,7 +101,7 @@ body::before {
 }
 
 .card-sub {
-  color: #6e6e69;
+  color: #62625e;
   letter-spacing: 0.32em;
 }
 
